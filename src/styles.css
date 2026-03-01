@@ -1,0 +1,61 @@
+
+/* Tailwind CSS v3 Directives */
+@tailwind base;       /* Base styles and CSS reset */
+@tailwind components; /* Component classes */
+@tailwind utilities;  /* Utility classes like flex, p-4, etc. */
+
+/* Custom CSS Variables for consistent theming throughout the app */
+:root {
+  /* Primary colors - used for buttons, headers, and accents */
+  --primary-color: #1a1a2e;
+  --primary-light: #16213e;
+  
+  /* Column colors - each Kanban column has a distinct color */
+  --column-new: #c5cae9;
+  --column-progress: #c5cae9;
+  --column-completed: #c5cae9;
+  --column-delivered: #c5cae9;
+  
+  /* Text colors */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-danger: #dc2626;
+  
+  /* UI colors */
+  --card-bg: #ffffff;
+  --border-color: #e5e7eb;
+}
+
+/* Base styles for the entire application */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar styling for a modern look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
