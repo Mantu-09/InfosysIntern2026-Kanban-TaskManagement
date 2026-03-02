@@ -14,8 +14,20 @@ import { TaskCardComponent } from '../task-card/task-card.component';
     <div class="flex flex-col h-full min-h-[500px] w-72 mx-2">
       
       <!-- Column Header -->
-      <div class="bg-[#4a4a5a] text-white py-3 px-4 rounded-t-lg text-center font-semibold text-sm tracking-wide">
-        {{ title() }}
+      <div class="bg-[#4a4a5a] text-white py-3 px-4 rounded-t-lg font-semibold text-sm tracking-wide flex items-center justify-between">
+        <span class="flex-1 text-center">{{ title() }}</span>
+        
+        <!-- Delete Column Button - Only shown for deletable columns -->
+        @if (isDeletable()) {
+          <button 
+            (click)="onDeleteColumn()"
+            class="ml-2 p-1 hover:bg-red-500 rounded transition-colors"
+            title="Delete column">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        }
       </div>
 
       <!-- Column Body - contains the task cards -->
@@ -86,7 +98,8 @@ export class KanbanColumnComponent {
   color = input<string>('#c5cae9');           
   tasks = input<Task[]>([]);                  
   columnId = input.required<string>();        
-  connectedColumns = input<string[]>([]);    
+  connectedColumns = input<string[]>([]);
+  isDeletable = input<boolean>(false);    
 
   /**
    * Output events for task actions
@@ -96,6 +109,7 @@ export class KanbanColumnComponent {
   taskClicked = output<Task>();
   addTaskClicked = output<void>();
   taskDropped = output<CdkDragDrop<Task[]>>();
+  deleteColumn = output<string>();
 
   /**
    * Handle task drop event
@@ -103,5 +117,13 @@ export class KanbanColumnComponent {
    */
   onDrop(event: CdkDragDrop<Task[]>): void {
     this.taskDropped.emit(event);
+  }
+
+  /**
+   * Handle delete column button click
+   * Emits the column ID to parent component
+   */
+  onDeleteColumn(): void {
+    this.deleteColumn.emit(this.columnId());
   }
 }

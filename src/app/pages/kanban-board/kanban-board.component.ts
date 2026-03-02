@@ -52,11 +52,13 @@ import { TaskService, NotificationService, ColumnService } from '../../services'
               [tasks]="getTasksByStatus(column.status)"
               [columnId]="column.id"
               [connectedColumns]="columnIds()"
+              [isDeletable]="!columnService.isDefaultColumn(column.id)"
               (editTask)="openEditForm($event)"
               (deleteTask)="confirmDeleteTask($event)"
               (taskClicked)="openEditForm($event)"
               (addTaskClicked)="openCreateForm()"
-              (taskDropped)="onTaskDropped($event, column.status)">
+              (taskDropped)="onTaskDropped($event, column.status)"
+              (deleteColumn)="confirmDeleteColumn($event)">
             </app-kanban-column>
           }
           
@@ -79,6 +81,16 @@ import { TaskService, NotificationService, ColumnService } from '../../services'
         confirmText="Delete"
         (confirm)="onDeleteConfirm()"
         (cancel)="closeDeleteDialog()">
+      </app-confirm-dialog>
+
+      <!-- Delete Column Confirmation Dialog -->
+      <app-confirm-dialog
+        [isOpen]="isDeleteColumnDialogOpen()"
+        title="Delete Column"
+        [message]="'Are you sure you want to delete the column &quot;' + (columnToDelete()?.title || '') + '&quot;? Tasks in this column will remain but will not be visible until the column is recreated.'"
+        confirmText="Delete Column"
+        (confirm)="onDeleteColumnConfirm()"
+        (cancel)="closeDeleteColumnDialog()">
       </app-confirm-dialog>
 
       <!-- Snackbar for notifications -->
@@ -120,8 +132,9 @@ export class KanbanBoardComponent {
 
   /**
    * Inject ColumnService for managing dynamic columns
+   * Public to allow access in template for isDefaultColumn check
    */
-  private columnService = inject(ColumnService);
+  columnService = inject(ColumnService);
 
   /**
    * Signals for managing UI state
@@ -132,9 +145,13 @@ export class KanbanBoardComponent {
   isFormOpen = signal<boolean>(false);
   selectedTask = signal<Task | null>(null);
   
-  // Delete dialog state
+  // Delete dialog state (for tasks)
   isDeleteDialogOpen = signal<boolean>(false);
   taskToDelete = signal<Task | null>(null);
+
+  // Delete column dialog state
+  isDeleteColumnDialogOpen = signal<boolean>(false);
+  columnToDelete = signal<{ id: string; title: string } | null>(null);
 
   // Column form modal state
   isColumnFormOpen = signal<boolean>(false);
@@ -317,5 +334,45 @@ export class KanbanBoardComponent {
     const newColumn = this.columnService.addColumn(columnData.title, columnData.color);
     this.notificationService.success(`Column "${newColumn.title}" added successfully!`);
     this.closeColumnForm();
+  }
+
+  /**
+   * Show confirmation dialog for deleting a column
+   * 
+   * @param columnId - ID of the column to delete
+   */
+  confirmDeleteColumn(columnId: string): void {
+    const column = this.columns().find(c => c.id === columnId);
+    if (column) {
+      this.columnToDelete.set({ id: column.id, title: column.title });
+      this.isDeleteColumnDialogOpen.set(true);
+    }
+  }
+
+  /**
+   * Close the delete column confirmation dialog
+   */
+  closeDeleteColumnDialog(): void {
+    this.isDeleteColumnDialogOpen.set(false);
+    this.columnToDelete.set(null);
+  }
+
+  /**
+   * Handle delete column confirmation
+   * Actually deletes the column after user confirms
+   */
+  onDeleteColumnConfirm(): void {
+    const column = this.columnToDelete();
+    
+    if (column) {
+      const deleted = this.columnService.removeColumn(column.id);
+      if (deleted) {
+        this.notificationService.success(`Column "${column.title}" deleted successfully!`);
+      } else {
+        this.notificationService.error(`Failed to delete column "${column.title}"`);
+      }
+    }
+    
+    this.closeDeleteColumnDialog();
   }
 }
