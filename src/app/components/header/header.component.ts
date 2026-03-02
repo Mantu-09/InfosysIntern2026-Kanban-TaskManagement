@@ -22,6 +22,16 @@ import { RouterLink } from '@angular/router';
 
           <!-- Right side - User actions -->
           <div class="flex items-center gap-4">
+            <!-- Add Column Button -->
+            <button 
+              (click)="onAddColumn()"
+              class="flex items-center gap-2 px-3 py-1.5 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 rounded-md transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              ADD COLUMN
+            </button>
+            
             <!-- Log Out Button -->
             <button 
               (click)="onLogout()"
@@ -68,12 +78,24 @@ export class HeaderComponent {
   logoutClicked = output<void>();
 
   /**
+   * Output event for adding a new column
+   */
+  addColumnClicked = output<void>();
+
+  /**
    * Handle logout button click
    * Emits an event to parent component
    */
   onLogout(): void {
     this.logoutClicked.emit();
-    // For now, just log to console
     console.log('Logout clicked - implement your logout logic here');
+  }
+
+  /**
+   * Handle add column button click
+   * Emits an event to parent component
+   */
+  onAddColumn(): void {
+    this.addColumnClicked.emit();
   }
 }

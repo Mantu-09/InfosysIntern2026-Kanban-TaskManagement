@@ -1,5 +1,5 @@
 
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 
@@ -9,10 +9,11 @@ import { KanbanColumnComponent } from '../../components/kanban-column/kanban-col
 import { TaskFormComponent } from '../../components/task-form/task-form.component';
 import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
 import { SnackbarComponent } from '../../components/snackbar/snackbar.component';
+import { ColumnFormComponent } from '../../components/column-form/column-form.component';
 
 // Import models and services
-import { Task, TaskStatus, DEFAULT_COLUMNS } from '../../models';
-import { TaskService, NotificationService } from '../../services';
+import { Task, TaskStatus } from '../../models';
+import { TaskService, NotificationService, ColumnService } from '../../services';
 
 @Component({
   selector: 'app-kanban-board',
@@ -23,14 +24,18 @@ import { TaskService, NotificationService } from '../../services';
     KanbanColumnComponent,
     TaskFormComponent,
     ConfirmDialogComponent,
-    SnackbarComponent
+    SnackbarComponent,
+    ColumnFormComponent
   ],
   template: `
     <!-- Main Application Container -->
     <div class="min-h-screen bg-gray-100 flex flex-col">
       
       <!-- Header Component -->
-      <app-header (logoutClicked)="onLogout()"></app-header>
+      <app-header 
+        (logoutClicked)="onLogout()"
+        (addColumnClicked)="openColumnForm()">
+      </app-header>
 
       <!-- Main Content Area -->
       <main class="flex-1 p-6 overflow-x-auto">
@@ -79,6 +84,13 @@ import { TaskService, NotificationService } from '../../services';
       <!-- Snackbar for notifications -->
       <app-snackbar></app-snackbar>
 
+      <!-- Column Form Modal -->
+      <app-column-form
+        [isOpen]="isColumnFormOpen()"
+        (save)="onColumnSave($event)"
+        (cancel)="closeColumnForm()">
+      </app-column-form>
+
     </div>
   `,
   styles: [`
@@ -107,6 +119,11 @@ export class KanbanBoardComponent {
   private notificationService = inject(NotificationService);
 
   /**
+   * Inject ColumnService for managing dynamic columns
+   */
+  private columnService = inject(ColumnService);
+
+  /**
    * Signals for managing UI state
    * Signals automatically update the UI when their values change
    */
@@ -119,17 +136,20 @@ export class KanbanBoardComponent {
   isDeleteDialogOpen = signal<boolean>(false);
   taskToDelete = signal<Task | null>(null);
 
-  /**
-   * Get columns from DEFAULT_COLUMNS
-   * This is a computed signal that provides column configuration
-   */
-  columns = signal(DEFAULT_COLUMNS);
+  // Column form modal state
+  isColumnFormOpen = signal<boolean>(false);
 
   /**
-   * Computed signal for column IDs
+   * Get columns from ColumnService
+   * This uses the service's computed signal for dynamic columns
+   */
+  columns = this.columnService.columns;
+
+  /**
+   * Get column IDs from ColumnService
    * Used for drag-and-drop connectivity between columns
    */
-  columnIds = computed(() => this.columns().map(col => col.id));
+  columnIds = this.columnService.columnIds;
 
   /**
    * Get tasks filtered by status
@@ -251,14 +271,10 @@ export class KanbanBoardComponent {
       // Task was moved to a different column
       this.taskService.moveTask(task.id, newStatus);
       
-      // Show notification for task move
-      const statusLabels: Record<TaskStatus, string> = {
-        'new': 'New Task',
-        'in-progress': 'In Progress',
-        'completed': 'Completed',
-        'delivered': 'Delivered'
-      };
-      this.notificationService.info(`Task moved to "${statusLabels[newStatus]}"`);
+      // Show notification for task move - get column title dynamically
+      const targetColumn = this.columns().find(col => col.status === newStatus);
+      const columnTitle = targetColumn?.title || newStatus;
+      this.notificationService.info(`Task moved to "${columnTitle}"`);
       
       // Transfer the task in the UI arrays
       transferArrayItem(
@@ -277,6 +293,29 @@ export class KanbanBoardComponent {
    */
   onLogout(): void {
     console.log('User logged out');
-   
+  }
+
+  /**
+   * Open the column form modal for adding a new column
+   */
+  openColumnForm(): void {
+    this.isColumnFormOpen.set(true);
+  }
+
+  /**
+   * Close the column form modal
+   */
+  closeColumnForm(): void {
+    this.isColumnFormOpen.set(false);
+  }
+
+  /**
+   * Handle column save from the form
+   * Creates a new column with the provided title and color
+   */
+  onColumnSave(columnData: { title: string; color: string }): void {
+    const newColumn = this.columnService.addColumn(columnData.title, columnData.color);
+    this.notificationService.success(`Column "${newColumn.title}" added successfully!`);
+    this.closeColumnForm();
   }
 }
