@@ -16,8 +16,8 @@
  * - Single source of truth for task data
  */
 
-import { Injectable, signal, computed } from '@angular/core';
-import { Task, TaskStatus, KanbanColumn, DEFAULT_COLUMNS } from '../models';
+import { Injectable, signal } from '@angular/core';
+import { Task, TaskStatus } from '../models';
 
 // Key used to store tasks in LocalStorage
 const STORAGE_KEY = 'kanban_tasks';
@@ -39,17 +39,6 @@ export class TaskService {
    * Components can read but not directly modify this
    */
   readonly tasks = this.tasksSignal.asReadonly();
-  
-  /**
-   * Computed signal for columns with their tasks
-   * This automatically updates when tasks change
-   */
-  readonly columns = computed(() => {
-    return DEFAULT_COLUMNS.map(column => ({
-      ...column,
-      tasks: this.getTasksByStatus(column.status)
-    }));
-  });
 
   constructor() {
     // Load saved tasks when the service initializes
@@ -345,11 +334,4 @@ export class TaskService {
     this.saveTasksToStorage();
   }
 
-  /**
-   * Clear all tasks (useful for testing or reset)
-   */
-  clearAllTasks(): void {
-    this.tasksSignal.set([]);
-    localStorage.removeItem(STORAGE_KEY);
-  }
 }
