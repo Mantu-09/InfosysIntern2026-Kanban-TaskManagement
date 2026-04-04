@@ -1,55 +1,95 @@
-# Kanban Flow - Task Manager
+# Kanban Flow
 
-A modern, web-based Kanban Task Manager with drag-and-drop functionality built with Angular 21, Tailwind CSS, and Angular CDK.
+Kanban Flow is a full-stack task board application with a premium UI, authentication, drag-drop workflow management, and responsive mobile/desktop experiences.
 
-![Angular](https://img.shields.io/badge/Angular-21-red)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)
-![Tailwind](https://img.shields.io/badge/Tailwind-3.x-cyan)
+## Tech Stack
+
+- Frontend: Angular 21, TypeScript, Tailwind CSS, Angular CDK
+- Backend: Node.js, Express, MongoDB (Mongoose)
+- Auth: JWT access tokens + HttpOnly refresh cookie
 
 ## Features
 
-- 📋 **Kanban Board**: Visual task management across 4 columns
-- 🖱️ **Drag & Drop**: Move tasks between columns seamlessly
-- 💾 **LocalStorage**: Automatic data persistence
-- 🔔 **Notifications**: Real-time feedback with snackbars
-- 📱 **Responsive**: Works on all screen sizes
-- 🎨 **Modern UI**: Clean design with Tailwind CSS
+- Signup/login/logout with secure password hashing
+- Access-token refresh flow and session restore
+- Action-based auth protection on board actions
+- Dynamic Kanban columns and drag-drop tasks
+- Responsive UI with light/dark mode
+- LocalStorage persistence for tasks/columns
 
-## Quick Start
+## Project Layout
+
+```
+NEWPROJECT/
+	src/app/
+		components/
+		guards/
+		interceptors/
+		models/
+		pages/
+		services/
+	server/
+	scripts/
+```
+
+## Setup
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm start
-
-# Open browser
-http://localhost:4200
 ```
 
-## Project Structure
+## Run Commands
 
+Run from `NEWPROJECT` directory.
+
+- Frontend (auto-select free port):
+
+```bash
+npm run dev
 ```
-src/app/
-├── models/          # Task & Column interfaces
-├── services/        # Business logic (TaskService, NotificationService)
-├── components/      # Reusable UI components
-└── pages/           # Full page components
+
+- Backend only:
+
+```bash
+npm run server
 ```
 
-## Commands
+- Frontend + backend together:
 
-| Command | Description |
-|---------|-------------|
-| `npm start` | Start dev server |
-| `npm run build` | Production build |
-| `npm test` | Run unit tests |
+```bash
+npm run dev:all
+```
 
-## Documentation
+## Build and Validation
 
-For detailed documentation, see [DOCUMENTATION.md](./DOCUMENTATION.md).
+```bash
+npm run build
+npm run smoke:auth
+```
 
----
+Optional backend API tests:
 
-*Built as an internship project using Angular 21*
+```bash
+npm run test:server
+```
+
+## Environment Variables
+
+Copy `.env.example` and configure values as needed.
+
+Core variables used by server:
+
+- `AUTH_API_PORT` (default: `4000`)
+- `MONGODB_URI` (default: `mongodb://127.0.0.1:27017/kanban_auth`)
+- `JWT_SECRET`
+- `TOKEN_EXPIRES_IN`
+- `REFRESH_TOKEN_EXPIRES_IN_DAYS`
+- `COOKIE_SECURE`
+- `CORS_ORIGIN`
+- `ALLOW_LOCALHOST_ORIGINS`
+
+## Notes for Maintainers
+
+- Primary repository root is `NEWPROJECT`.
+- Use scripts in `NEWPROJECT/package.json` as the single source of truth.
+- Avoid committing generated artifacts (`dist`, `.angular`, `node_modules`) and environment secrets.
