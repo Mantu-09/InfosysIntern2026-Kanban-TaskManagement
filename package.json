@@ -3,7 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "dev": "npm run start:smart",
+    "dev:all": "node scripts/start-dev-all.js",
     "start": "ng serve",
+    "start:smart": "node scripts/start-frontend.js",
+    "server": "node scripts/start-server.js",
+    "smoke:auth": "node scripts/smoke-auth.js",
+    "test:server": "vitest run server/tests/auth.api.test.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -30,6 +36,13 @@
     "@angular/forms": "^21.1.0",
     "@angular/platform-browser": "^21.1.0",
     "@angular/router": "^21.1.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -39,7 +52,9 @@
     "@angular/compiler-cli": "^21.1.0",
     "autoprefixer": "^10.4.24",
     "jsdom": "^27.1.0",
+    "mongodb-memory-server": "^10.2.3",
     "postcss": "^8.5.6",
+    "supertest": "^7.1.4",
     "tailwindcss": "^3.4.19",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"

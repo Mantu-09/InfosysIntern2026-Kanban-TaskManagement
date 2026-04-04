@@ -14,3 +14,4 @@
 
 export * from './task.model';
 export * from './column.model';
+export * from './auth.model';
