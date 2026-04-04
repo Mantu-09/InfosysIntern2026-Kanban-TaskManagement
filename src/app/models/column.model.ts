@@ -24,24 +24,24 @@ export const DEFAULT_COLUMNS: KanbanColumn[] = [
     id: 'col-new',
     title: 'NEW TASK',
     status: 'new',
-    color: '#c5cae9' // Light purple/blue color from design
+    color: '#dce7ff'
   },
   {
     id: 'col-progress',
     title: 'IN PROGRESS',
     status: 'in-progress',
-    color: '#c5cae9'
+    color: '#e4e2ff'
   },
   {
     id: 'col-completed',
     title: 'COMPLETED',
     status: 'completed',
-    color: '#c5cae9'
+    color: '#ddf5ec'
   },
   {
     id: 'col-delivered',
     title: 'DELIVERED',
     status: 'delivered',
-    color: '#c5cae9'
+    color: '#ffe9dc'
   }
 ];

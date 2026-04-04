@@ -24,14 +24,12 @@ import { NotificationService, Notification, NotificationType } from '../../servi
   standalone: true,
   imports: [CommonModule],
   template: `
-    <!-- Snackbar Container - positioned at bottom right -->
-    <div class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm">
+    <div class="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:right-4 z-50 flex flex-col gap-2 max-w-sm sm:max-w-sm mx-auto sm:mx-0">
       
       @for (notification of notifications(); track notification.id) {
-        <!-- Individual Snackbar -->
         <div 
-          class="flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg text-white
-                 animate-slide-in min-w-[300px]"
+          class="flex items-center gap-3 px-4 py-3 rounded-2xl shadow-[0_14px_28px_rgba(24,52,110,0.2)] text-slate-900 border border-white/75 bg-white/90 backdrop-blur-xl
+             animate-slide-in w-full sm:min-w-[300px]"
           [class]="getTypeClasses(notification.type)">
           
           <!-- Icon based on type -->
@@ -65,14 +63,14 @@ import { NotificationService, Notification, NotificationType } from '../../servi
           </span>
           
           <!-- Message -->
-          <p class="flex-1 text-sm font-medium">
+          <p class="flex-1 text-sm font-medium text-slate-800">
             {{ notification.message }}
           </p>
           
           <!-- Close Button -->
           <button 
             (click)="close(notification.id)"
-            class="flex-shrink-0 p-1 rounded-full hover:bg-white/20 transition-colors"
+            class="flex-shrink-0 min-h-9 min-w-9 p-2 rounded-xl hover:bg-slate-100 transition-colors text-slate-500"
             aria-label="Close notification">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -97,6 +95,21 @@ import { NotificationService, Notification, NotificationType } from '../../servi
 
     .animate-slide-in {
       animation: slideIn 0.3s ease-out;
+    }
+
+    :host-context(.dark-theme) .bg-white\\/90 {
+      background-color: rgba(14, 22, 40, 0.9) !important;
+      border-color: rgba(73, 97, 147, 0.7) !important;
+      color: #d7e3fb !important;
+    }
+
+    :host-context(.dark-theme) .text-slate-800,
+    :host-context(.dark-theme) .text-slate-500 {
+      color: #d7e3fb !important;
+    }
+
+    :host-context(.dark-theme) .hover\:bg-slate-100:hover {
+      background-color: rgba(45, 63, 99, 0.8) !important;
     }
   `]
 })
@@ -124,10 +137,10 @@ export class SnackbarComponent {
    */
   getTypeClasses(type: NotificationType): string {
     const classes: Record<NotificationType, string> = {
-      success: 'bg-green-600',
-      error: 'bg-red-600',
-      warning: 'bg-yellow-600',
-      info: 'bg-blue-600'
+      success: 'ring-2 ring-emerald-300/65',
+      error: 'ring-2 ring-rose-300/70',
+      warning: 'ring-2 ring-amber-300/70',
+      info: 'ring-2 ring-sky-300/70'
     };
     return classes[type];
   }

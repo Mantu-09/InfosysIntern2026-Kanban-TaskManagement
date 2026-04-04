@@ -37,7 +37,19 @@ export class ColumnService {
       
       if (savedData) {
         const columns = JSON.parse(savedData) as KanbanColumn[];
-        this.columnsSignal.set(columns);
+        const legacyColor = '#c5cae9';
+        const defaultColorMap = new Map(DEFAULT_COLUMNS.map((column) => [column.id, column.color]));
+
+        const migratedColumns = columns.map((column) => {
+          const refreshedColor = defaultColorMap.get(column.id);
+          if (refreshedColor && column.color.toLowerCase() === legacyColor) {
+            return { ...column, color: refreshedColor };
+          }
+          return column;
+        });
+
+        this.columnsSignal.set(migratedColumns);
+        this.saveColumnsToStorage();
       } else {
         // First time - use default columns
         this.columnsSignal.set([...DEFAULT_COLUMNS]);
@@ -72,9 +84,15 @@ export class ColumnService {
    * 
    * @param title - Display title for the column
    * @param color - Background color (hex or CSS color)
-   * @returns The newly created column
+   * @returns The newly created column or null if title already exists
    */
-  addColumn(title: string, color: string = '#c5cae9'): KanbanColumn {
+  addColumn(title: string, color: string = '#c5cae9'): KanbanColumn | null {
+    const normalizedTitle = this.normalizeTitle(title);
+
+    if (this.columnsSignal().some(col => this.normalizeTitle(col.title) === normalizedTitle)) {
+      return null;
+    }
+
     // Generate unique ID and status from title
     const id = `col-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
     const status = title.toLowerCase().replace(/\s+/g, '-');
@@ -91,6 +109,13 @@ export class ColumnService {
     this.saveColumnsToStorage();
 
     return newColumn;
+  }
+
+  /**
+   * Normalize title for case-insensitive duplicate checks.
+   */
+  private normalizeTitle(title: string): string {
+    return title.trim().toLowerCase().replace(/\s+/g, ' ');
   }
 
   /**

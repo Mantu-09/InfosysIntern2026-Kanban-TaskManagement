@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -24,10 +24,10 @@ import { FormsModule } from '@angular/forms';
         </div>
 
         <!-- Modal Content -->
-        <div class="relative bg-white rounded-lg shadow-xl w-full max-w-md mx-4 p-6 z-10">
+        <div class="relative bg-white rounded-lg shadow-xl w-full max-w-md mx-4 p-4 sm:p-6 z-10 max-h-[92vh] overflow-y-auto">
           
           <!-- Modal Header -->
-          <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center justify-between mb-5 sm:mb-6">
             <h2 class="text-xl font-semibold text-gray-800">
               Add New Column
             </h2>
@@ -35,7 +35,7 @@ import { FormsModule } from '@angular/forms';
             <!-- Close button -->
             <button 
               (click)="onCancel()"
-              class="text-gray-400 hover:text-gray-600 transition-colors">
+              class="min-h-10 min-w-10 inline-flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors rounded-md">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -59,7 +59,7 @@ import { FormsModule } from '@angular/forms';
                 minlength="2"
                 maxlength="30"
                 placeholder="e.g., Review, Testing, Blocked"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                class="min-h-11 w-full px-3 py-2.5 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 #titleInput="ngModel">
               
               @if (titleInput.invalid && titleInput.touched) {
@@ -84,7 +84,7 @@ import { FormsModule } from '@angular/forms';
                   id="columnColor"
                   name="columnColor"
                   [(ngModel)]="formData.color"
-                  class="w-12 h-10 border border-gray-300 rounded cursor-pointer">
+                  class="w-12 h-11 border border-gray-300 rounded cursor-pointer">
                 
                 <!-- Color Preview -->
                 <div 
@@ -101,7 +101,7 @@ import { FormsModule } from '@angular/forms';
                   <button
                     type="button"
                     (click)="formData.color = preset"
-                    class="w-6 h-6 rounded-full border-2 transition-transform hover:scale-110"
+                    class="w-7 h-7 rounded-full border-2 transition-transform hover:scale-110"
                     [style.backgroundColor]="preset"
                     [class.border-indigo-500]="formData.color === preset"
                     [class.border-transparent]="formData.color !== preset">
@@ -111,17 +111,17 @@ import { FormsModule } from '@angular/forms';
             </div>
 
             <!-- Form Actions -->
-            <div class="flex justify-end gap-3">
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3">
               <button
                 type="button"
                 (click)="onCancel()"
-                class="px-4 py-2 text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors">
+                class="min-h-11 w-full sm:w-auto px-4 py-2.5 text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors">
                 Cancel
               </button>
               <button
                 type="submit"
                 [disabled]="columnForm.invalid"
-                class="px-4 py-2 text-white bg-indigo-600 rounded-md hover:bg-indigo-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+                class="min-h-11 w-full sm:w-auto px-4 py-2.5 text-white bg-indigo-600 rounded-md hover:bg-indigo-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
                 Add Column
               </button>
             </div>
@@ -134,6 +134,29 @@ import { FormsModule } from '@angular/forms';
   styles: [`
     :host {
       display: contents;
+    }
+
+    :host-context(.dark-theme) .bg-white {
+      background-color: #121d35 !important;
+      color: #e8eefb;
+      border: 1px solid rgba(66, 88, 133, 0.8);
+    }
+
+    :host-context(.dark-theme) .text-gray-800,
+    :host-context(.dark-theme) .text-gray-700,
+    :host-context(.dark-theme) .text-gray-500 {
+      color: #b6c5e3 !important;
+    }
+
+    :host-context(.dark-theme) input[type="text"] {
+      background-color: rgba(12, 20, 38, 0.86) !important;
+      border-color: rgba(75, 99, 148, 0.78) !important;
+      color: #e8eefb !important;
+    }
+
+    :host-context(.dark-theme) .bg-gray-100 {
+      background-color: rgba(34, 48, 79, 0.85) !important;
+      color: #d1dcf4 !important;
     }
   `]
 })

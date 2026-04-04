@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
           (click)="$event.stopPropagation()">
           
           <!-- Header with warning icon -->
-          <div class="bg-red-50 px-6 py-4 flex items-center gap-3">
+          <div class="bg-red-50 px-4 sm:px-6 py-4 flex items-center gap-3">
             <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
@@ -28,23 +28,23 @@ import { CommonModule } from '@angular/common';
           </div>
 
           <!-- Message -->
-          <div class="px-6 py-4">
+          <div class="px-4 sm:px-6 py-4">
             <p class="text-gray-600">{{ message() }}</p>
           </div>
 
           <!-- Actions -->
-          <div class="px-6 py-4 bg-gray-50 flex justify-end gap-3">
+          <div class="px-4 sm:px-6 py-4 bg-gray-50 flex flex-col-reverse sm:flex-row justify-end gap-3">
             <button 
               type="button"
               (click)="onCancel()"
-              class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg 
+              class="min-h-11 w-full sm:w-auto px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg 
                      hover:bg-gray-100 transition-colors font-medium">
               Cancel
             </button>
             <button 
               type="button"
               (click)="onConfirm()"
-              class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 
+              class="min-h-11 w-full sm:w-auto px-4 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 
                      transition-colors font-medium">
               {{ confirmText() }}
             </button>
@@ -52,7 +52,39 @@ import { CommonModule } from '@angular/common';
         </div>
       </div>
     }
-  `
+  `,
+  styles: [`
+    :host-context(.dark-theme) .bg-white {
+      background-color: #121d35 !important;
+      color: #e8eefb;
+      border: 1px solid rgba(66, 88, 133, 0.8);
+    }
+
+    :host-context(.dark-theme) .bg-red-50 {
+      background-color: rgba(136, 19, 55, 0.22) !important;
+    }
+
+    :host-context(.dark-theme) .bg-red-100 {
+      background-color: rgba(136, 19, 55, 0.3) !important;
+    }
+
+    :host-context(.dark-theme) .text-gray-900 {
+      color: #e8eefb !important;
+    }
+
+    :host-context(.dark-theme) .text-gray-600,
+    :host-context(.dark-theme) .text-gray-700 {
+      color: #b6c5e3 !important;
+    }
+
+    :host-context(.dark-theme) .bg-gray-50 {
+      background-color: rgba(28, 40, 68, 0.85) !important;
+    }
+
+    :host-context(.dark-theme) .border-gray-300 {
+      border-color: rgba(75, 99, 148, 0.78) !important;
+    }
+  `]
 })
 export class ConfirmDialogComponent {
   /**

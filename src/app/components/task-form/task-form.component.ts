@@ -2,7 +2,7 @@
 import { Component, input, output, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Task, TaskStatus, createEmptyTask } from '../../models';
+import { Task, createEmptyTask } from '../../models';
 
 @Component({
   selector: 'app-task-form',
@@ -17,18 +17,18 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
         
         <!-- Modal Content -->
         <div 
-          class="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+          class="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto"
           (click)="$event.stopPropagation()">
           
           <!-- Modal Header -->
-          <div class="bg-[#1a1a2e] text-white px-6 py-4 rounded-t-xl">
+          <div class="bg-[#1a1a2e] text-white px-4 sm:px-6 py-4 rounded-t-xl">
             <h2 class="text-lg font-semibold">
               {{ task() ? 'Edit Task' : 'Create New Task' }}
             </h2>
           </div>
 
           <!-- Form Content -->
-          <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="p-6">
+          <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="p-4 sm:p-6">
             
             <!-- Task Title -->
             <div class="mb-4">
@@ -38,7 +38,7 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
               <input 
                 type="text"
                 formControlName="title"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 
+                class="min-h-11 w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 
                        focus:ring-blue-500 focus:border-transparent transition-all"
                 placeholder="Enter task title">
               @if (taskForm.get('title')?.invalid && taskForm.get('title')?.touched) {
@@ -54,7 +54,7 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
               <input 
                 type="text"
                 formControlName="projectName"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 
+                class="min-h-11 w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 
                        focus:ring-blue-500 focus:border-transparent transition-all"
                 placeholder="Enter project name">
               @if (taskForm.get('projectName')?.invalid && taskForm.get('projectName')?.touched) {
@@ -70,14 +70,14 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
               <textarea 
                 formControlName="description"
                 rows="3"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 
                        focus:ring-blue-500 focus:border-transparent transition-all resize-none"
                 placeholder="Enter task description (optional)">
               </textarea>
             </div>
 
             <!-- Priority and Due Date Row -->
-            <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               
               <!-- Priority -->
               <div>
@@ -86,7 +86,7 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
                 </label>
                 <select 
                   formControlName="priority"
-                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 
+                  class="min-h-11 w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 
                          focus:ring-blue-500 focus:border-transparent transition-all">
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
@@ -102,7 +102,7 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
                 <input 
                   type="date"
                   formControlName="dueDate"
-                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 
+                  class="min-h-11 w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 
                          focus:ring-blue-500 focus:border-transparent transition-all">
                 @if (taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched) {
                   <p class="text-red-500 text-xs mt-1">Due date is required</p>
@@ -118,7 +118,7 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
                 </label>
                 <select 
                   formControlName="status"
-                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 
+                  class="min-h-11 w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 
                          focus:ring-blue-500 focus:border-transparent transition-all">
                   <option value="new">New Task</option>
                   <option value="in-progress">In Progress</option>
@@ -129,18 +129,18 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
             }
 
             <!-- Action Buttons -->
-            <div class="flex justify-end gap-3 pt-4 border-t">
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-4 border-t">
               <button 
                 type="button"
                 (click)="onCancel()"
-                class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg 
+                class="min-h-11 w-full sm:w-auto px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg 
                        hover:bg-gray-50 transition-colors font-medium">
                 Cancel
               </button>
               <button 
                 type="submit"
                 [disabled]="taskForm.invalid"
-                class="px-6 py-2 bg-[#1a1a2e] text-white rounded-lg hover:bg-[#2a2a3e] 
+                class="min-h-11 w-full sm:w-auto px-6 py-2.5 bg-[#1a1a2e] text-white rounded-lg hover:bg-[#2a2a3e] 
                        transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed">
                 {{ task() ? 'Save Changes' : 'Create Task' }}
               </button>
@@ -153,6 +153,28 @@ import { Task, TaskStatus, createEmptyTask } from '../../models';
   styles: [`
     :host {
       display: contents;
+    }
+
+    :host-context(.dark-theme) .bg-white {
+      background-color: #121d35 !important;
+      color: #e8eefb;
+      border: 1px solid rgba(66, 88, 133, 0.8);
+    }
+
+    :host-context(.dark-theme) .text-gray-700 {
+      color: #b6c5e3 !important;
+    }
+
+    :host-context(.dark-theme) input,
+    :host-context(.dark-theme) textarea,
+    :host-context(.dark-theme) select {
+      background-color: rgba(12, 20, 38, 0.86) !important;
+      border-color: rgba(75, 99, 148, 0.78) !important;
+      color: #e8eefb !important;
+    }
+
+    :host-context(.dark-theme) .border-t {
+      border-color: rgba(66, 88, 133, 0.65) !important;
     }
   `]
 })

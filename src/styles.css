@@ -7,37 +7,74 @@
 /* Custom CSS Variables for consistent theming throughout the app */
 :root {
   /* Primary colors - used for buttons, headers, and accents */
-  --primary-color: #1a1a2e;
-  --primary-light: #16213e;
+  --primary-color: #121b34;
+  --primary-light: #1a2652;
+  --accent-color: #1479ff;
+  --accent-soft: #4c9dff;
   
   /* Column colors - each Kanban column has a distinct color */
-  --column-new: #c5cae9;
-  --column-progress: #c5cae9;
-  --column-completed: #c5cae9;
-  --column-delivered: #c5cae9;
+  --column-new: #dce7ff;
+  --column-progress: #e3e2ff;
+  --column-completed: #dff7ef;
+  --column-delivered: #ffe9dd;
   
   /* Text colors */
-  --text-primary: #333333;
-  --text-secondary: #666666;
+  --text-primary: #14203d;
+  --text-secondary: #465377;
   --text-danger: #dc2626;
   
   /* UI colors */
   --card-bg: #ffffff;
-  --border-color: #e5e7eb;
+  --border-color: #d7e0f5;
+  --surface-glass: rgba(255, 255, 255, 0.72);
 }
 
 /* Base styles for the entire application */
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f5f5f5;
+  font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(20, 121, 255, 0.22), transparent 34%),
+    radial-gradient(circle at 88% 10%, rgba(17, 202, 255, 0.22), transparent 30%),
+    radial-gradient(circle at 52% 85%, rgba(168, 85, 247, 0.14), transparent 36%),
+    linear-gradient(155deg, #f4f8ff 0%, #f2f6ff 44%, #eef5ff 100%);
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.dark-theme {
+  --text-primary: #e7edf9;
+  --text-secondary: #a8b4cf;
+  --border-color: #2a3857;
+  --surface-glass: rgba(15, 23, 42, 0.74);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(35, 100, 255, 0.22), transparent 34%),
+    radial-gradient(circle at 85% 18%, rgba(9, 190, 255, 0.16), transparent 30%),
+    linear-gradient(160deg, #08101f 0%, #0b1426 45%, #101a31 100%);
+  color: var(--text-primary);
 }
 
 /* Smooth scrolling for better UX */
 html {
   scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root,
+app-root {
+  min-height: 100vh;
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 
 /* Custom scrollbar styling for a modern look */
@@ -47,15 +84,23 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: rgba(168, 188, 228, 0.28);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: linear-gradient(180deg, #5a82ff 0%, #3873ff 100%);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: linear-gradient(180deg, #3f70f5 0%, #1f5eea 100%);
+}
+
+body.dark-theme ::-webkit-scrollbar-track {
+  background: rgba(53, 72, 113, 0.38);
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5f86ff 0%, #4b6fe9 100%);
 }
